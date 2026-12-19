@@ -3,6 +3,8 @@ import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
 
+import authRoutes from "./routes/Authroutes.js";
+import { notFound, errorHandler } from "./middlewares/ErrorMiddleware.js";
 const app = express();
 
 app.use(helmet());
@@ -13,5 +15,13 @@ app.use(morgan("dev"));
 app.get("/api/health", (req, res) => {
   res.status(200).json({ success: true, message: "SkillHub API is running" });
 });
+
+app.use("/api/auth", authRoutes);
+
+// Ye dono hamesha sabse neeche (routes ke baad)
+app.use(notFound);
+app.use(errorHandler);
+
+
 
 export default app;
