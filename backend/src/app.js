@@ -5,6 +5,7 @@ import morgan from "morgan";
 
 import authRoutes from "./routes/Authroutes.js";
 import { notFound, errorHandler } from "./middlewares/ErrorMiddleware.js";
+import courseRoutes from "./routes/Courseroutes.js";
 const app = express();
 
 app.use(helmet());
@@ -17,6 +18,7 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/courses", courseRoutes);
 
 // Ye dono hamesha sabse neeche (routes ke baad)
 app.use(notFound);
