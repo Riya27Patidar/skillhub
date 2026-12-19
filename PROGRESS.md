@@ -1,7 +1,8 @@
 # SkillHub Progress
 
 ## Phase status
-- Phase 1: Not started
+- Phase 1: Part A: setup, Atlas connection, health route
+-          Part B: User model, auth(register/login/me), roles middleware
 - Phase 2: Not started
 - Phase 3: Not started
 - Phase 4: Not started
