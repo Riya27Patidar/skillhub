@@ -13,10 +13,21 @@ import {
   createCourseValidator,
   updateCourseValidator,
 } from "../validators/Coursevalidator.js";
-
+import { createSection, getCourseContent } from "../controllers/Sectioncontroller.js";
+import { createSectionValidator } from "../validators/Sectionvalidator.js";
 const router = Router();
 
 router.get("/admin/all", protect, authorize("admin"), getAllCoursesAdmin);
+
+router.get("/:courseId/content", protect, authorize("admin"), getCourseContent);
+router.post(
+  "/:courseId/sections",
+  protect,
+  authorize("admin"),
+  createSectionValidator,
+  validate,
+  createSection
+);
 
 router.post(
   "/",

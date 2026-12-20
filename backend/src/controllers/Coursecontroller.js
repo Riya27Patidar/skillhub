@@ -2,7 +2,7 @@ import Course from "../models/Coursemodel.js";
 import ApiError from "../utils/ApiError.js";
 import asyncHandler from "../utils/asyncHandler.js";
 import { uploadBuffer, deleteFile } from "../services/cloudinaryservice.js";
-
+import { deleteCourseContent } from "../services/contentservice.js";
 const THUMBNAIL_FOLDER = "skillhub/thumbnails";
 
 // POST /api/courses  (admin)
@@ -71,10 +71,11 @@ export const deleteCourse = asyncHandler(async (req, res) => {
   const course = await Course.findById(req.params.id);
   if (!course) throw new ApiError(404, "Course not found");
 
+  await deleteCourseContent(course._id); // sections, lectures aur unki videos/notes
   await deleteFile(course.thumbnail.publicId);
   await course.deleteOne();
 
-  res.status(200).json({ success: true, message: "Course deleted" });
+  res.status(200).json({ success: true, message: "Course and all its content deleted" });
 });
 
 // PATCH /api/courses/:id/publish  (admin)
