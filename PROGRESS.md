@@ -1,8 +1,14 @@
 # SkillHub Progress
 
 ## Phase status
-- Phase 1: Not started
-- Phase 2: Not started
+- Phase 1: Part A: setup, Atlas connection, health route
+-          Part B: User model, auth(register/login/me), roles middleware,
+                    protect and authorize middleware, error handling, validation                
+- Phase 2: Part A: Git branch (feature/course-crud), Cloudinary setup, Multer, Course    
+                   model, Course CRUD with thumbnail upload, publish/unpublish, admin seed script
+-          Part B: Section and Lecture CRUD, video upload, free preview, notes/PDF, 
+                   cascade delete
+-                  Pull Request create karke feature/course-crud ko main me merge karna
 - Phase 3: Not started
 - Phase 4: Not started
 - Phase 5: Not started

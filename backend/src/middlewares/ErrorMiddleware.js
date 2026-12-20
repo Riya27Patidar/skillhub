@@ -5,6 +5,9 @@ export const notFound = (req, res, next) => {
 };
 
 export const errorHandler = (err, req, res, next) => {
+  if (process.env.NODE_ENV === "development") {
+    console.error(err);
+  }
   let statusCode = err.statusCode || 500;
   let message = err.message || "Internal Server Error";
 
@@ -35,6 +38,12 @@ export const errorHandler = (err, req, res, next) => {
   if (err.name === "TokenExpiredError") {
     statusCode = 401;
     message = "Token expired, please login again";
+  }
+
+    // Multer errors (jaise file bahut badi)
+  if (err.name === "MulterError") {
+    statusCode = 400;
+    message = err.code === "LIMIT_FILE_SIZE" ? "File is too large" : err.message;
   }
 
   res.status(statusCode).json({
