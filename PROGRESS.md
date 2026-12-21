@@ -9,7 +9,8 @@
 -          Part B: Section and Lecture CRUD, video upload, free preview, notes/PDF, 
                    cascade delete
 -                  Pull Request create karke feature/course-crud ko main me merge karna
-- Phase 3: Not started
+- Phase 3: Part A:  Public course APIs (list with search/filter/sort/pagination, 
+                    categories, detail with syllabus)
 - Phase 4: Not started
 - Phase 5: Not started
 - Phase 6: Not started
