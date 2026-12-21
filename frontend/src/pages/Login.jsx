@@ -31,56 +31,57 @@ const Login = () => {
   };
 
   return (
-    <div className="mx-auto max-w-md rounded-lg bg-white p-8 shadow">
-      <h1 className="mb-6 text-2xl font-bold">Login</h1>
+    <div className="glass mx-auto mt-8 max-w-md rounded-3xl p-8 sm:p-10">
+      <h1 className="text-3xl font-extrabold text-slate-900">Welcome back</h1>
+      <p className="mb-8 mt-1 text-sm text-slate-500">Login to continue learning</p>
 
       {error && (
-        <p className="mb-4 rounded bg-red-50 p-3 text-sm text-red-600">{error}</p>
+        <p className="mb-5 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-600">
+          {error}
+        </p>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-5">
         <div>
-          <label className="mb-1 block text-sm font-medium" htmlFor="email">
+          <label className="mb-1.5 block text-sm text-slate-700" htmlFor="email">
             Email
           </label>
           <input
             id="email"
             name="email"
             type="email"
+            placeholder="you@example.com"
             value={form.email}
             onChange={handleChange}
             required
-            className="w-full rounded border px-3 py-2 focus:border-blue-500 focus:outline-none"
+            className="glass-input"
           />
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-medium" htmlFor="password">
+          <label className="mb-1.5 block text-sm text-slate-700" htmlFor="password">
             Password
           </label>
           <input
             id="password"
             name="password"
             type="password"
+            placeholder="••••••••"
             value={form.password}
             onChange={handleChange}
             required
-            className="w-full rounded border px-3 py-2 focus:border-blue-500 focus:outline-none"
+            className="glass-input"
           />
         </div>
 
-        <button
-          type="submit"
-          disabled={submitting}
-          className="w-full rounded bg-blue-600 py-2 text-white hover:bg-blue-700 disabled:opacity-60"
-        >
+        <button type="submit" disabled={submitting} className="btn-primary w-full">
           {submitting ? "Logging in..." : "Login"}
         </button>
       </form>
 
-      <p className="mt-4 text-center text-sm text-gray-600">
+      <p className="mt-6 text-center text-sm text-white/50">
         New here?{" "}
-        <Link to="/register" className="text-blue-600 hover:underline">
+        <Link to="/register" className="font-medium text-violet-600 hover:text-violet-700">
           Create an account
         </Link>
       </p>
