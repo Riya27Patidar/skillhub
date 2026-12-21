@@ -11,6 +11,8 @@
 -                  Pull Request create karke feature/course-crud ko main me merge karna
 - Phase 3: Part A:  Public course APIs (list with search/filter/sort/pagination, 
                     categories, detail with syllabus)
+           Part B: React (Vite) setup, Tailwind, Router, Axios, Context API, login/
+                   signup pages
 - Phase 4: Not started
 - Phase 5: Not started
 - Phase 6: Not started
