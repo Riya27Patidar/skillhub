@@ -10,14 +10,18 @@ const Navbar = () => {
     navigate("/");
   };
 
-  const linkClass = ({ isActive }) =>
-    isActive ? "font-semibold text-blue-600" : "text-gray-600 hover:text-blue-600";
+ const linkClass = ({ isActive }) =>
+  `text-sm transition ${
+    isActive ? "font-semibold text-slate-900" : "text-slate-500 hover:text-slate-900"
+  }`;
 
   return (
-    <header className="border-b bg-white">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
-        <Link to="/" className="text-xl font-bold text-blue-600">
-          SkillHub
+    <header className="sticky top-4 z-50 mx-auto mt-4 max-w-6xl px-4">
+      <nav className="glass flex items-center justify-between rounded-2xl px-5 py-3">
+        <Link to="/" className="text-xl font-extrabold tracking-tight">
+          <span className="bg-gradient-to-r from-violet-600 to-sky-500 bg-clip-text text-transparent">
+             SkillHub
+          </span>
         </Link>
 
         <div className="flex items-center gap-5">
@@ -30,11 +34,10 @@ const Navbar = () => {
               <NavLink to="/my-learning" className={linkClass}>
                 My Learning
               </NavLink>
-              <span className="text-sm text-gray-500">Hi, {user.name}</span>
-              <button
-                onClick={handleLogout}
-                className="rounded-md bg-gray-100 px-3 py-1.5 text-sm hover:bg-gray-200"
-              >
+             <span className="hidden text-sm text-slate-500 sm:inline">
+                Hi, {user.name}
+             </span>
+              <button onClick={handleLogout} className="btn-ghost">
                 Logout
               </button>
             </>
@@ -43,10 +46,7 @@ const Navbar = () => {
               <NavLink to="/login" className={linkClass}>
                 Login
               </NavLink>
-              <Link
-                to="/register"
-                className="rounded-md bg-blue-600 px-4 py-1.5 text-sm text-white hover:bg-blue-700"
-              >
+              <Link to="/register" className="btn-primary !py-1.5 text-sm">
                 Sign up
               </Link>
             </>
