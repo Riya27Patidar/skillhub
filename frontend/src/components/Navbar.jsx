@@ -28,6 +28,9 @@ const Navbar = () => {
           <NavLink to="/" className={linkClass} end>
             Home
           </NavLink>
+          <NavLink to="/courses" className={linkClass}>
+            Courses
+          </NavLink>
 
           {user ? (
             <>

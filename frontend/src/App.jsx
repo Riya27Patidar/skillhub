@@ -7,11 +7,15 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import MyLearning from "./pages/MyLearning";
 import NotFound from "./pages/NotFound";
+import Courses from "./pages/Courses";
+import CourseDetail from "./pages/CourseDetail";
 
 const App = () => (
   <Routes>
     <Route element={<MainLayout />}>
       <Route path="/" element={<Home />} />
+      <Route path="/courses" element={<Courses />} />
+      <Route path="/courses/:id" element={<CourseDetail />} /> 
 
       <Route element={<GuestRoute />}>
         <Route path="/login" element={<Login />} />
