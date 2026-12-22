@@ -8,11 +8,21 @@ import { notFound, errorHandler } from "./middlewares/ErrorMiddleware.js";
 import courseRoutes from "./routes/Courseroutes.js";
 import sectionRoutes from "./routes/Sectionroutes.js";
 import lectureRoutes from "./routes/Lectureroutes.js";
+import paymentRoutes from "./routes/paymentroutes.js";
 const app = express();
 
 app.use(helmet());
 app.use(cors({ origin: process.env.CLIENT_URL }));
-app.use(express.json());
+app.use(
+  express.json({
+    verify: (req, res, buf) => {
+      // Webhook signature raw bytes par bana hota hai, isliye original body bacha ke rakho
+      if (req.originalUrl.startsWith("/api/payment/webhook")) {
+        req.rawBody = buf;
+      }
+    },
+  })
+);
 app.use(morgan("dev"));
 
 app.get("/api/health", (req, res) => {
@@ -25,7 +35,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/courses", courseRoutes);
 app.use("/api/sections", sectionRoutes);
 app.use("/api/lectures", lectureRoutes);
-
+app.use("/api/payment", paymentRoutes);
 // Ye dono hamesha sabse neeche (routes ke baad)
 app.use(notFound);
 app.use(errorHandler);
