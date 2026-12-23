@@ -38,3 +38,4 @@ export const listCoursesValidator = [
   query("search").optional().trim().isLength({ max: 100 }).withMessage("Search text is too long"),
   query("category").optional().trim().isLength({ max: 50 }).withMessage("Category is too long"),
 ];
+
