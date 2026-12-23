@@ -121,3 +121,14 @@ export const handleWebhook = asyncHandler(async (req, res) => {
   // Baaki events par bhi 200, warna Razorpay baar baar retry karta rahega
   res.status(200).json({ received: true });
 });
+
+// GET /api/payment/status/:courseId  (login zaroori)
+export const getEnrollmentStatus = asyncHandler(async (req, res) => {
+  const enrollment = await Enrollment.findOne({
+    user: req.user._id,
+    course: req.params.courseId,
+    status: "active",
+  }).select("_id");
+
+  res.status(200).json({ success: true, enrolled: Boolean(enrollment) });
+});
