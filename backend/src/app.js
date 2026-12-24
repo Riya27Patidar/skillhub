@@ -9,6 +9,8 @@ import courseRoutes from "./routes/Courseroutes.js";
 import sectionRoutes from "./routes/Sectionroutes.js";
 import lectureRoutes from "./routes/Lectureroutes.js";
 import paymentRoutes from "./routes/paymentroutes.js";
+import learningRoutes from "./routes/Lectureroutes.js";
+import progressRoutes from "./routes/Progressroutes.js";
 const app = express();
 
 app.use(helmet());
@@ -36,6 +38,8 @@ app.use("/api/courses", courseRoutes);
 app.use("/api/sections", sectionRoutes);
 app.use("/api/lectures", lectureRoutes);
 app.use("/api/payment", paymentRoutes);
+app.use("/api/learning", learningRoutes);
+app.use("/api/progress", progressRoutes);
 // Ye dono hamesha sabse neeche (routes ke baad)
 app.use(notFound);
 app.use(errorHandler);

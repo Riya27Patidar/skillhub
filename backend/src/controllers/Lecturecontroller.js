@@ -5,7 +5,7 @@ import ApiError from "../utils/ApiError.js";
 import asyncHandler from "../utils/asyncHandler.js";
 import getNextOrder from "../utils/getNextOrder.js";
 import { uploadFromPath, deleteFile } from "../services/cloudinaryservice.js";
-
+import { deleteLectureAssets } from "../services/contentservice.js";
 const VIDEO_FOLDER = "skillhub/videos";
 const NOTES_FOLDER = "skillhub/notes";
 
@@ -128,10 +128,7 @@ export const deleteLecture = asyncHandler(async (req, res) => {
   const lecture = await Lecture.findById(req.params.id);
   if (!lecture) throw new ApiError(404, "Lecture not found");
 
-  await deleteFile(lecture.videoPublicId, "video", "authenticated").catch(() => {});
-  if (lecture.notes?.publicId) {
-    await deleteFile(lecture.notes.publicId, "raw", "authenticated").catch(() => {});
-  }
+  await deleteLectureAssets([lecture]); // Cloudinary files + progress cleanup
   await lecture.deleteOne();
 
   res.status(200).json({ success: true, message: "Lecture deleted" });
