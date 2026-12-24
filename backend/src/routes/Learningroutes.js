@@ -1,8 +1,8 @@
 import { Router } from "express";
-import { getMyCourses, getCourseForLearning } from "../controllers/learning.controller.js";
-import { protect } from "../middlewares/auth.middleware.js";
-import validate from "../middlewares/validate.middleware.js";
-import { courseIdParamValidator } from "../validators/learning.validator.js";
+import { getMyCourses, getCourseForLearning } from "../controllers/Learningcontroller.js";
+import { protect } from "../middlewares/Authmiddleware.js";
+import validate from "../middlewares/Validatemiddleware.js";
+import { courseIdParamValidator } from "../validators/Learningvalidator.js";
 
 const router = Router();
 
