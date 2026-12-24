@@ -2,13 +2,14 @@ import { NavLink, Outlet } from "react-router-dom";
 
 const links = [
   { to: "/admin", label: "Dashboard", end: true },
+  { to: "/admin/courses", label: "Courses" },
   { to: "/admin/students", label: "Students" },
   { to: "/admin/orders", label: "Orders" },
-  // Part C me yahan "Courses" aayega
+  
 ];
 
 const AdminLayout = () => (
-  <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
+  <div className="grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)]">
     <aside className="glass h-fit rounded-3xl p-3 lg:sticky lg:top-24">
       <p className="px-3 pb-2 pt-1 text-xs font-semibold uppercase tracking-wider text-slate-400">
         Admin

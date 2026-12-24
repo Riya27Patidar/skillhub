@@ -16,6 +16,9 @@ import Dashboard from "./pages/admin/Dashboard";
 import Students from "./pages/admin/Students";
 import Orders from "./pages/admin/Orders";
 import OrderHistory from "./pages/OrderHistory";
+import AdminCourses from "./pages/admin/Courses";
+import CourseForm from "./pages/admin/CourseForm";
+import CourseContent from "./pages/admin/CourseContent";
 
 const App = () => (
   <Routes>
@@ -37,16 +40,22 @@ const App = () => (
         <Route path="/orders" element={<OrderHistory />} />
       </Route>
 
-      <Route path="*" element={<NotFound />} />
-    </Route>
-
-    <Route element={<ProtectedRoute roles={["admin"]} />}>
+      <Route element={<ProtectedRoute roles={["admin"]} />}>
         <Route element={<AdminLayout />}>
            <Route path="/admin" element={<Dashboard />} />
            <Route path="/admin/students" element={<Students />} />
            <Route path="/admin/orders" element={<Orders />} />
-         </Route>
+           <Route path="/admin/courses" element={<AdminCourses />} />
+           <Route path="/admin/courses/new" element={<CourseForm />} />
+           <Route path="/admin/courses/:id/edit" element={<CourseForm />} />
+           <Route path="/admin/courses/:id/content" element={<CourseContent />} />
+        </Route>
      </Route>
+
+      <Route path="*" element={<NotFound />} />
+    </Route>
+
+    
   </Routes>
 );
 

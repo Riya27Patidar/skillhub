@@ -2,9 +2,9 @@ import { Outlet } from "react-router-dom";
 import Navbar from "../components/Navbar";
 
 const MainLayout = () => (
-  <div className="relative min-h-screen overflow-x-hidden">
+  <div className="relative min-h-screen overflow-x-clip">
     {/* Background (fixed, peeche) */}
-    <div className="fixed inset-0 -z-10 bg-gradient-to-br from-[#eef2ff] via-[#f5f3ff] to-[#ecfeff]">
+    <div className="fixed inset-0 -z-10 overflow-hidden bg-gradient-to-br from-[#eef2ff] via-[#f5f3ff] to-[#ecfeff]">
       <div
         className="absolute inset-0 bg-cover bg-center opacity-20"
         style={{ backgroundImage: "url('/bg.jpg')" }}

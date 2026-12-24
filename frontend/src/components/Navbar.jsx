@@ -31,40 +31,43 @@ const Navbar = () => {
           <NavLink to="/courses" className={linkClass}>
             Courses
           </NavLink>
+        {user ? (
+  <>
+    {user.role === "admin" ? (
+      <NavLink to="/admin" className={linkClass}>
+        Admin
+      </NavLink>
+    ) : (
+      <>
+        <NavLink to="/my-learning" className={linkClass}>
+          My Learning
+        </NavLink>
+        <NavLink to="/orders" className={linkClass}>
+          Orders
+        </NavLink>
+      </>
+    )}
 
-          {user ? (
-            <>
-              <NavLink to="/my-learning" className={linkClass}>
-                My Learning
-              </NavLink>
-              <NavLink to="/orders" className={linkClass}>
-                 Orders
-              </NavLink>
-              {user.role === "admin" && (
-              <NavLink to="/admin" className={linkClass}>
-                Admin
-              </NavLink>
-             )}
-             <span className="hidden text-sm text-slate-500 sm:inline">
-                Hi, {user.name}
-             </span>
-              <button onClick={handleLogout} className="btn-ghost">
-                Logout
-              </button>
-            </>
-          ) : (
-            <>
-              <NavLink to="/login" className={linkClass}>
-                Login
-              </NavLink>
-              <Link to="/register" className="btn-primary !py-1.5 text-sm">
-                Sign up
-              </Link>
-            </>
-          )}
-        </div>
-      </nav>
-    </header>
+    <span className="hidden text-sm text-slate-500 sm:inline">
+      Hi, {user.name}
+    </span>
+    <button onClick={handleLogout} className="btn-ghost">
+      Logout
+    </button>
+  </>
+   ) : (
+  <>
+    <NavLink to="/login" className={linkClass}>
+      Login
+    </NavLink>
+    <Link to="/register" className="btn-primary !py-1.5 text-sm">
+      Sign up
+    </Link>
+  </>
+)}
+  </div>
+ </nav>
+</header>
   );
 };
 
