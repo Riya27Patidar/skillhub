@@ -16,3 +16,13 @@ export const deleteFile = (publicId, resourceType = "image", type = "upload") =>
 // Disk par padi file (path) ko Cloudinary par upload karta hai
 export const uploadFromPath = (filePath, options = {}) =>
   cloudinary.uploader.upload(filePath, options);
+
+// Signed delivery URL. Authenticated asset bina signature ke nahi khulta.
+export const getSignedUrl = (publicId, resourceType = "video", format) =>
+  cloudinary.url(publicId, {
+    resource_type: resourceType,
+    type: "authenticated",
+    sign_url: true,
+    secure: true,
+    ...(format && { format }),
+  });
