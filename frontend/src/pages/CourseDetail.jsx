@@ -4,7 +4,9 @@ import api from "../api/axios";
 import Spinner from "../components/Spinner";
 import useAuth from "../hooks/useAuth";
 import getErrorMessage from "../utils/getErrorMessage";
+import loadRazorpay from "../utils/loadRazorpay";
 import { formatDuration, formatPrice } from "../utils/formatters";
+import PreviewModal from "../components/PreviewModal";
 
 const CourseDetail = () => {
   const { id } = useParams();
@@ -15,8 +17,13 @@ const CourseDetail = () => {
   const [course, setCourse] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
 
+  const [enrolled, setEnrolled] = useState(false);
+  const [paying, setPaying] = useState(false);
+  const [payError, setPayError] = useState("");
+  const [previewLecture, setPreviewLecture] = useState(null);
+
+  // Course ka data
   useEffect(() => {
     const load = async () => {
       setLoading(true);
@@ -33,13 +40,95 @@ const CourseDetail = () => {
     load();
   }, [id]);
 
-  const handleBuy = () => {
+  // Logged-in user already enrolled hai ya nahi
+  useEffect(() => {
+    if (!user) {
+      setEnrolled(false);
+      return;
+    }
+    api
+      .get(`/payment/status/${id}`)
+      .then((res) => setEnrolled(res.data.enrolled))
+      .catch(() => {});
+  }, [user, id]);
+
+  const goToResult = (path, state) => navigate(path, { replace: true, state });
+
+  const handleBuy = async () => {
     if (!user) {
       navigate("/login", { state: { from: location } });
       return;
     }
-    // Razorpay Phase 4 me judega
-    setNotice("Payment will be added in Phase 4.");
+
+    setPayError("");
+    setPaying(true);
+
+    try {
+      // 1. Backend par order banao (price backend DB se leta hai)
+      const { data } = await api.post("/payment/create-order", { courseId: course._id });
+
+      // Free course: seedha enroll ho gaya
+      if (data.free) {
+        goToResult("/payment/success", { courseTitle: course.title });
+        return;
+      }
+
+      // 2. Razorpay script load
+      const loaded = await loadRazorpay();
+      if (!loaded) {
+        setPayError("Could not load the payment window. Check your internet or disable ad blockers.");
+        setPaying(false);
+        return;
+      }
+
+      // 3. Popup options
+      const options = {
+        key: data.keyId,
+        amount: data.amount,
+        currency: data.currency,
+        order_id: data.orderId,
+        name: "SkillHub",
+        description: data.courseTitle,
+        prefill: { name: data.user.name, email: data.user.email },
+        theme: { color: "#7c3aed" },
+
+        // Payment ho gayi: backend se verify karwao
+        handler: async (response) => {
+          try {
+            await api.post("/payment/verify", {
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+            });
+            goToResult("/payment/success", { courseTitle: course.title });
+          } catch (err) {
+            goToResult("/payment/failed", {
+              courseId: course._id,
+              message:
+                "We could not verify your payment. If money was deducted, you will be enrolled automatically shortly.",
+            });
+          }
+        },
+
+        // User ne popup band kar diya
+        modal: { ondismiss: () => setPaying(false) },
+      };
+
+      const rzp = new window.Razorpay(options);
+
+      // Payment fail hui (card decline, etc.)
+      rzp.on("payment.failed", (response) => {
+        goToResult("/payment/failed", {
+          courseId: course._id,
+          message: response.error?.description || "Payment failed. Please try again.",
+        });
+      });
+
+      rzp.open();
+    } catch (err) {
+      setPayError(getErrorMessage(err));
+      setPaying(false);
+    }
   };
 
   if (loading) return <Spinner />;
@@ -72,7 +161,8 @@ const CourseDetail = () => {
             {course.title}
           </h1>
           <p className="mt-2 text-sm text-slate-500">
-            Instructor: <span className="font-medium text-slate-700">{course.instructor?.name}</span>
+            Instructor:{" "}
+            <span className="font-medium text-slate-700">{course.instructor?.name}</span>
           </p>
           <p className="mt-1 text-sm text-slate-500">
             {course.totalLectures} lectures · {formatDuration(course.totalDuration)} total
@@ -108,7 +198,16 @@ const CourseDetail = () => {
                         key={lecture._id}
                         className="flex items-center justify-between gap-3 px-5 py-3 text-sm"
                       >
-                        <span className="text-slate-700">{lecture.title}</span>
+                        {lecture.isPreview ? (
+                          <button
+                            onClick={() => setPreviewLecture(lecture)}
+                            className="text-left text-violet-700 hover:underline"
+                          >
+                            ▶ {lecture.title}
+                          </button>
+                        ) : (
+                          <span className="text-slate-700">{lecture.title}</span>
+                        )}
                         <span className="flex shrink-0 items-center gap-3">
                           {lecture.isPreview && (
                             <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
@@ -145,17 +244,39 @@ const CourseDetail = () => {
             <p className="text-3xl font-extrabold text-slate-900">
               {formatPrice(course.price)}
             </p>
-            <button onClick={handleBuy} className="btn-primary mt-5 w-full">
-              Buy Now
-            </button>
-            {notice && (
-              <p className="mt-4 rounded-xl border border-sky-200 bg-sky-50 p-3 text-sm text-sky-700">
-                {notice}
+
+            {enrolled ? (
+              <>
+                <p className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-700">
+                  You are enrolled in this course.
+                </p>
+                <Link to={`/learn/${course._id}`} className="btn-primary mt-4 block text-center">
+                  Continue learning
+                </Link>
+              </>
+            ) : (
+              <button
+                onClick={handleBuy}
+                disabled={paying}
+                className="btn-primary mt-5 w-full"
+              >
+                {paying ? "Processing..." : course.price === 0 ? "Enroll for free" : "Buy Now"}
+              </button>
+            )}
+
+            {payError && (
+              <p className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-600">
+                {payError}
               </p>
             )}
           </div>
         </div>
       </aside>
+
+      {/* Free preview modal */}
+      {previewLecture && (
+        <PreviewModal lecture={previewLecture} onClose={() => setPreviewLecture(null)} />
+      )}
     </div>
   );
 };

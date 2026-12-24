@@ -9,7 +9,8 @@ import MyLearning from "./pages/MyLearning";
 import NotFound from "./pages/NotFound";
 import Courses from "./pages/Courses";
 import CourseDetail from "./pages/CourseDetail";
-
+import PaymentResult from "./pages/PaymentResult";
+import Player from "./pages/Player";
 const App = () => (
   <Routes>
     <Route element={<MainLayout />}>
@@ -24,6 +25,9 @@ const App = () => (
 
       <Route element={<ProtectedRoute />}>
         <Route path="/my-learning" element={<MyLearning />} />
+        <Route path="/payment/success" element={<PaymentResult success />} />
+        <Route path="/payment/failed" element={<PaymentResult success={false} />} />
+        <Route path="/learn/:courseId" element={<Player />} />
       </Route>
 
       <Route path="*" element={<NotFound />} />
