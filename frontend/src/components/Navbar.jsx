@@ -37,6 +37,14 @@ const Navbar = () => {
               <NavLink to="/my-learning" className={linkClass}>
                 My Learning
               </NavLink>
+              <NavLink to="/orders" className={linkClass}>
+                 Orders
+              </NavLink>
+              {user.role === "admin" && (
+              <NavLink to="/admin" className={linkClass}>
+                Admin
+              </NavLink>
+             )}
              <span className="hidden text-sm text-slate-500 sm:inline">
                 Hi, {user.name}
              </span>
